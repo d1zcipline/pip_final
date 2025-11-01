@@ -1,0 +1,190 @@
+﻿@page "{id:int}"
+@model StudentManagementApp.Pages.Courses.EnrollModel
+@{
+    ViewData["Title"] = "Записать студентов на курс";
+}
+
+<style>
+    .enroll-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .student-item {
+        border-radius: 12px;
+        padding: 15px;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+        margin-bottom: 10px;
+    }
+
+        .student-item:hover {
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        .student-item.enrolled {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+
+    .table-modern {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+        .table-modern thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+</style>
+
+<div class="enroll-header">
+    <h1 class="display-5 fw-bold mb-3">
+        <i class="bi bi-person-plus-fill"></i> Запись студентов
+    </h1>
+    <p class="lead mb-0">Курс: <strong>@Model.Course.CourseName</strong> (@Model.Course.CourseCode)</p>
+</div>
+
+@if (Model.Course == null)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        Курс не найден
+    </div>
+}
+else
+{
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @Model.Message
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h3 class="display-6 text-info fw-bold">@Model.AllStudents.Count</h3>
+                    <p class="text-muted mb-0">Всего студентов в системе</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h3 class="display-6 text-success fw-bold">@Model.EnrolledStudents.Count</h3>
+                    <p class="text-muted mb-0">Уже записано на курс</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таблица записанных студентов -->
+    @if (Model.EnrolledStudents.Any())
+    {
+        <h3 class="mb-3">
+            <i class="bi bi-check-circle-fill text-success"></i> Записанные студенты (@Model.EnrolledStudents.Count)
+        </h3>
+
+        <div class="table-modern mb-4">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">ID</th>
+                        <th style="width: 20%;"><i class="bi bi-person-fill"></i> Имя</th>
+                        <th style="width: 20%;"><i class="bi bi-person-badge"></i> Фамилия</th>
+                        <th style="width: 30%;"><i class="bi bi-envelope"></i> Email</th>
+                        <th style="width: 10%;"><i class="bi bi-calendar"></i> Возраст</th>
+                        <th style="width: 15%;" class="text-center">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model.EnrolledStudents)
+                    {
+                        <tr>
+                            <td><span class="badge bg-success">@student.Id</span></td>
+                            <td><strong>@student.FirstName</strong></td>
+                            <td><strong>@student.LastName</strong></td>
+                            <td>@student.Email</td>
+                            <td><span class="badge bg-info">@student.Age</span></td>
+                            <td class="text-center">
+                                <form method="post" asp-page-handler="RemoveEnrollment" style="display: inline;">
+                                    <input type="hidden" name="studentId" value="@student.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Отписать студента?')">
+                                        <i class="bi bi-x-circle"></i> Отписать
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <!-- Таблица доступных студентов для записи -->
+    @if (Model.AvailableStudents.Any())
+    {
+        <h3 class="mb-3">
+            <i class="bi bi-person-plus-fill text-primary"></i> Доступные студенты для записи (@Model.AvailableStudents.Count)
+        </h3>
+
+        <div class="table-modern mb-4">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">ID</th>
+                        <th style="width: 20%;"><i class="bi bi-person-fill"></i> Имя</th>
+                        <th style="width: 20%;"><i class="bi bi-person-badge"></i> Фамилия</th>
+                        <th style="width: 30%;"><i class="bi bi-envelope"></i> Email</th>
+                        <th style="width: 10%;"><i class="bi bi-calendar"></i> Возраст</th>
+                        <th style="width: 15%;" class="text-center">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model.AvailableStudents)
+                    {
+                        <tr>
+                            <td><span class="badge bg-secondary">@student.Id</span></td>
+                            <td><strong>@student.FirstName</strong></td>
+                            <td><strong>@student.LastName</strong></td>
+                            <td>@student.Email</td>
+                            <td><span class="badge bg-info">@student.Age</span></td>
+                            <td class="text-center">
+                                <form method="post" asp-page-handler="AddEnrollment" style="display: inline;">
+                                    <input type="hidden" name="studentId" value="@student.Id" />
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        <i class="bi bi-plus-circle"></i> Записать
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (!Model.EnrolledStudents.Any())
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            Все студенты уже записаны на этот курс
+        </div>
+    }
+
+    <div class="mt-4 text-center">
+        <a asp-page="Details" asp-route-id="@Model.Course.Id" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-arrow-left"></i> Вернуться к курсу
+        </a>
+    </div>
+}

@@ -1,0 +1,96 @@
+﻿@page
+@model StudentManagementApp.Pages.CompareModel
+@{
+    ViewData["Title"] = "Сравнение студентов";
+}
+
+<h1>Сравнение студентов</h1>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <form method="get">
+            <div class="row">
+                <div class="col-md-5">
+                    <label for="student1Id" class="form-label">Первый студент</label>
+                    <select name="student1Id" class="form-control" required>
+                        <option value="">Выберите студента...</option>
+                        @foreach (var student in Model.AllStudents)
+                        {
+                            <option value="@student.Id" selected="@(student.Id == Model.Student1Id)">
+                                @student.FirstName @student.LastName (ID: @student.Id)
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2 text-center d-flex align-items-end justify-content-center">
+                    <button type="submit" class="btn btn-primary">Сравнить</button>
+                </div>
+
+                <div class="col-md-5">
+                    <label for="student2Id" class="form-label">Второй студент</label>
+                    <select name="student2Id" class="form-control" required>
+                        <option value="">Выберите студента...</option>
+                        @foreach (var student in Model.AllStudents)
+                        {
+                            <option value="@student.Id" selected="@(student.Id == Model.Student2Id)">
+                                @student.FirstName @student.LastName (ID: @student.Id)
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.Student1 != null && Model.Student2 != null)
+{
+    <div class="card mt-4">
+        <div class="card-header bg-primary text-white">
+            <h3>Результаты сравнения</h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>@Model.Student1.FirstName @Model.Student1.LastName</th>
+                        <th>@Model.Student2.FirstName @Model.Student2.LastName</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ID</strong></td>
+                        <td>@Model.Student1.Id</td>
+                        <td>@Model.Student2.Id</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Имя</strong></td>
+                        <td>@Model.Student1.FirstName</td>
+                        <td>@Model.Student2.FirstName</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Фамилия</strong></td>
+                        <td>@Model.Student1.LastName</td>
+                        <td>@Model.Student2.LastName</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email</strong></td>
+                        <td>@Model.Student1.Email</td>
+                        <td>@Model.Student2.Email</td>
+                    </tr>
+                    <tr class="@(Model.Student1.Age > Model.Student2.Age ? "table-success" : Model.Student1.Age < Model.Student2.Age ? "table-warning" : "")">
+                        <td><strong>Возраст</strong></td>
+                        <td>@Model.Student1.Age лет @(Model.Student1.Age > Model.Student2.Age ? "👑" : "")</td>
+                        <td>@Model.Student2.Age лет @(Model.Student2.Age > Model.Student1.Age ? "👑" : "")</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-info mt-3">
+                <strong>Разница в возрасте:</strong> @Math.Abs(Model.Student1.Age - Model.Student2.Age) лет
+            </div>
+        </div>
+    </div>
+}

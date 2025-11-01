@@ -1,0 +1,84 @@
+﻿@page
+@model StudentManagementApp.Pages.Students.CreateModel
+@{
+    ViewData["Title"] = "Добавить студента";
+}
+
+<style>
+    .create-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .form-card {
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: none;
+    }
+</style>
+
+<div class="create-header">
+    <h1 class="h3 fw-bold mb-2">
+        <i class="bi bi-person-plus-fill"></i> Добавить нового студента
+    </h1>
+    <p class="mb-0">Заполните форму для добавления студента в систему</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card form-card">
+            <div class="card-body p-4">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Student.FirstName" class="form-label">
+                            <i class="bi bi-person"></i> Имя
+                        </label>
+                        <input asp-for="Student.FirstName" class="form-control form-control-lg" placeholder="Введите имя" required autofocus />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Student.LastName" class="form-label">
+                            <i class="bi bi-person-badge"></i> Фамилия
+                        </label>
+                        <input asp-for="Student.LastName" class="form-control form-control-lg" placeholder="Введите фамилию" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Student.Email" class="form-label">
+                            <i class="bi bi-envelope"></i> Email
+                        </label>
+                        <input asp-for="Student.Email" type="email" class="form-control form-control-lg" placeholder="student@example.com" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Student.Age" class="form-label">
+                            <i class="bi bi-calendar"></i> Возраст
+                        </label>
+                        <input asp-for="Student.Age" type="number" class="form-control form-control-lg" min="16" max="100" placeholder="Введите возраст" required />
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Сохранить студента
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

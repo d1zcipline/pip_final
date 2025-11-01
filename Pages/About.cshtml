@@ -1,0 +1,135 @@
+﻿@page
+@model StudentManagementApp.Pages.AboutModel
+@{
+    ViewData["Title"] = "О системе";
+}
+
+<style>
+    .about-header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 15px;
+        padding: 50px;
+        color: white;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .feature-box {
+        padding: 30px;
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        height: 100%;
+        transition: transform 0.3s ease;
+    }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+    .tech-badge {
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 25px;
+    }
+</style>
+
+<div class="about-header">
+    <h1 class="display-4 fw-bold mb-3">
+        <i class="bi bi-mortarboard-fill"></i> StudentManagement
+    </h1>
+    <p class="lead">Система управления студентами и учебными курсами</p>
+    <p class="mb-0"><strong>Версия 1.0.0</strong></p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5">
+                <h2 class="mb-4"><i class="bi bi-info-circle-fill text-primary"></i> О проекте</h2>
+                <p class="lead">
+                    StudentManagement — это современное веб-приложение для автоматизации процессов
+                    учета и управления информацией о студентах образовательного учреждения.
+                </p>
+                <p>
+                    Система разработана с использованием передовых технологий и предоставляет
+                    удобный интерфейс для работы с данными студентов, курсами, записями на курсы
+                    и генерации статистических отчетов.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="text-center mb-4 fw-bold">Основные возможности</h3>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="feature-box text-center">
+            <div style="font-size: 3rem; margin-bottom: 15px;">👥</div>
+            <h5 class="fw-bold">Управление студентами</h5>
+            <p class="text-muted">Добавление, редактирование, удаление и поиск студентов</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="feature-box text-center">
+            <div style="font-size: 3rem; margin-bottom: 15px;">📚</div>
+            <h5 class="fw-bold">Управление курсами</h5>
+            <p class="text-muted">Создание курсов и запись студентов на обучение</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="feature-box text-center">
+            <div style="font-size: 3rem; margin-bottom: 15px;">📊</div>
+            <h5 class="fw-bold">Аналитика</h5>
+            <p class="text-muted">Статистика и отчеты по студентам и курсам</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="feature-box text-center">
+            <div style="font-size: 3rem; margin-bottom: 15px;">📤</div>
+            <h5 class="fw-bold">Импорт/Экспорт</h5>
+            <p class="text-muted">Работа с CSV файлами для массовой загрузки данных</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="feature-box text-center">
+            <div style="font-size: 3rem; margin-bottom: 15px;">🔍</div>
+            <h5 class="fw-bold">Поиск</h5>
+            <p class="text-muted">Быстрый поиск студентов по различным параметрам</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="feature-box text-center">
+            <div style="font-size: 3rem; margin-bottom: 15px;">🔒</div>
+            <h5 class="fw-bold">Безопасность</h5>
+            <p class="text-muted">Система авторизации для защиты данных</p>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-5">
+    <div class="card-body p-5">
+        <h3 class="mb-4"><i class="bi bi-gear-fill text-success"></i> Технологический стек</h3>
+        <div class="text-center">
+            <span class="tech-badge badge bg-primary">ASP.NET Core 8.0</span>
+            <span class="tech-badge badge bg-success">ADO.NET</span>
+            <span class="tech-badge badge bg-info">SQL Server LocalDB</span>
+            <span class="tech-badge badge bg-warning text-dark">Bootstrap 5</span>
+            <span class="tech-badge badge bg-danger">Razor Pages</span>
+            <span class="tech-badge badge bg-secondary">C#</span>
+        </div>
+    </div>
+</div>
+
+<div class="text-center">
+    <a asp-page="/Index" class="btn btn-primary btn-lg px-5">
+        <i class="bi bi-house-fill"></i> Вернуться на главную
+    </a>
+</div>

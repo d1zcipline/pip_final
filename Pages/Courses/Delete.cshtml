@@ -1,0 +1,84 @@
+﻿@page "{id:int}"
+@model StudentManagementApp.Pages.Courses.DeleteModel
+@{
+    ViewData["Title"] = "Удалить курс";
+}
+
+<style>
+    .delete-header {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+</style>
+
+<div class="delete-header">
+    <h1 class="h3 fw-bold mb-2">
+        <i class="bi bi-trash-fill"></i> Удалить курс
+    </h1>
+    <p class="mb-0">Это действие нельзя отменить</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        @if (Model.Course == null)
+        {
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Курс не найден
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning" role="alert">
+                <h4><i class="bi bi-exclamation-triangle"></i> Внимание!</h4>
+                <p>Вы действительно хотите удалить этот курс? Это действие нельзя отменить.</p>
+                @if (Model.StudentCount > 0)
+                {
+                    <div class="alert alert-info mb-0 mt-2">
+                        <i class="bi bi-info-circle me-2"></i>
+                        На этот курс записаны <strong>@Model.StudentCount студент(ов)</strong>. Они будут отписаны.
+                    </div>
+                }
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Курс:</dt>
+                        <dd class="col-sm-9"><strong>@Model.Course.CourseName</strong></dd>
+
+                        <dt class="col-sm-3">Код:</dt>
+                        <dd class="col-sm-9">@Model.Course.CourseCode</dd>
+
+                        <dt class="col-sm-3">Семестр:</dt>
+                        <dd class="col-sm-9">@Model.Course.Semester</dd>
+
+                        <dt class="col-sm-3">Кредиты:</dt>
+                        <dd class="col-sm-9">@Model.Course.Credits</dd>
+
+                        @if (!string.IsNullOrEmpty(Model.Course.Description))
+                        {
+                            <dt class="col-sm-3">Описание:</dt>
+                            <dd class="col-sm-9">@Model.Course.Description</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            <form method="post" asp-route-id="@Model.Course.Id">
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="bi bi-trash-fill"></i> Да, удалить
+                    </button>
+                    <a asp-page="Index" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-x-circle"></i> Отмена
+                    </a>
+                </div>
+            </form>
+        }
+    </div>
+</div>

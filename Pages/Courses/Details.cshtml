@@ -1,0 +1,255 @@
+﻿@page "{id:int}"
+@model StudentManagementApp.Pages.Courses.DetailsModel
+@{
+    ViewData["Title"] = "Детали курса";
+}
+
+<style>
+    .details-header {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        border-radius: 15px;
+        padding: 40px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .info-card {
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .table-modern {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+        .table-modern thead {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .table-modern tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+            .table-modern tbody tr:hover {
+                background-color: #f8f9fa;
+            }
+
+    .description-box {
+        background: #f8f9fa;
+        border-left: 4px solid #11998e;
+        padding: 15px;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="details-header">
+    <h1 class="display-5 fw-bold mb-3">
+        <i class="bi bi-book-fill"></i> @Model.Course.CourseName
+    </h1>
+    <p class="lead mb-0">
+        <i class="bi bi-tag"></i> @Model.Course.CourseCode •
+        <i class="bi bi-calendar-check"></i> Семестр @Model.Course.Semester
+    </p>
+</div>
+
+@if (Model.Course == null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <strong>Ошибка!</strong> Курс не найден
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else
+{
+    <!-- Статистика -->
+    <div class="row mb-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="info-card">
+                <div style="font-size: 2rem; margin-bottom: 10px;">⭐</div>
+                <h3 class="h5 text-primary fw-bold">@Model.Course.Credits</h3>
+                <p class="text-muted small mb-0">Кредитов</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="info-card">
+                <div style="font-size: 2rem; margin-bottom: 10px;">👥</div>
+                <h3 class="h5 text-success fw-bold">@Model.EnrolledStudents.Count</h3>
+                <p class="text-muted small mb-0">Студентов записано</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="info-card">
+                <div style="font-size: 2rem; margin-bottom: 10px;">📅</div>
+                <h3 class="h5 text-info fw-bold">@Model.Course.Semester</h3>
+                <p class="text-muted small mb-0">Семестр</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="info-card">
+                <div style="font-size: 2rem; margin-bottom: 10px;">📊</div>
+                <h3 class="h5 text-warning fw-bold">@(Model.EnrolledStudents.Any() ? Model.EnrolledStudents.Average(s => s.Age).ToString("F1") : "0")</h3>
+                <p class="text-muted small mb-0">Средний возраст</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Описание курса -->
+    @if (!string.IsNullOrEmpty(Model.Course.Description))
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h5 class="mb-3">
+                    <i class="bi bi-file-text"></i> Описание курса
+                </h5>
+                <div class="description-box">
+                    @Model.Course.Description
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Записанные студенты -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">
+                    <i class="bi bi-people-fill text-success"></i> Записанные студенты (@Model.EnrolledStudents.Count)
+                </h5>
+                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                {
+                    <a asp-page="Enroll" asp-route-id="@Model.Course.Id" class="btn btn-sm btn-success">
+                        <i class="bi bi-person-plus-fill"></i> Управлять записями
+                    </a>
+                }
+            </div>
+
+            @if (Model.EnrolledStudents.Any())
+            {
+                <div class="table-modern">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">ID</th>
+                                <th style="width: 18%;"><i class="bi bi-person-fill"></i> Имя</th>
+                                <th style="width: 18%;"><i class="bi bi-person-badge"></i> Фамилия</th>
+                                <th style="width: 28%;"><i class="bi bi-envelope"></i> Email</th>
+                                <th style="width: 12%;"><i class="bi bi-calendar"></i> Возраст</th>
+                                <th style="width: 19%;" class="text-center"><i class="bi bi-gear"></i> Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var student in Model.EnrolledStudents)
+                            {
+                                <tr>
+                                    <td><span class="badge bg-success">@student.Id</span></td>
+                                    <td><strong>@student.FirstName</strong></td>
+                                    <td><strong>@student.LastName</strong></td>
+                                    <td>
+                                        <small class="text-muted">@student.Email</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">@student.Age лет</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-page="/Students/Details" asp-route-id="@student.Id"
+                                           class="btn btn-sm btn-info me-1" title="Просмотр">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                                        {
+                                            <a asp-page="/Students/Edit" asp-route-id="@student.Id"
+                                               class="btn btn-sm btn-warning" title="Редактировать">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    На этот курс пока никто не записан
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Информация о курсе -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h5 class="mb-3">
+                <i class="bi bi-info-circle"></i> Информация о курсе
+            </h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-5">Код курса:</dt>
+                        <dd class="col-sm-7"><strong>@Model.Course.CourseCode</strong></dd>
+
+                        <dt class="col-sm-5">Название:</dt>
+                        <dd class="col-sm-7"><strong>@Model.Course.CourseName</strong></dd>
+
+                        <dt class="col-sm-5">Кредиты:</dt>
+                        <dd class="col-sm-7"><strong>@Model.Course.Credits</strong></dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-5">Семестр:</dt>
+                        <dd class="col-sm-7"><strong>@Model.Course.Semester</strong></dd>
+
+                        <dt class="col-sm-5">Статус:</dt>
+                        <dd class="col-sm-7">
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle-fill"></i> Активен
+                            </span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопки действий -->
+    <div class="text-center mb-4">
+        @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+        {
+            <a asp-page="Enroll" asp-route-id="@Model.Course.Id" class="btn btn-success me-2 px-4">
+                <i class="bi bi-person-plus-fill"></i> Управлять студентами
+            </a>
+
+            <a asp-page="Edit" asp-route-id="@Model.Course.Id" class="btn btn-warning me-2 px-4">
+                <i class="bi bi-pencil-fill"></i> Редактировать курс
+            </a>
+        }
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-page="Delete" asp-route-id="@Model.Course.Id" class="btn btn-danger me-2 px-4">
+                <i class="bi bi-trash-fill"></i> Удалить курс
+            </a>
+        }
+
+        <a asp-page="Index" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-arrow-left"></i> К списку курсов
+        </a>
+    </div>
+}

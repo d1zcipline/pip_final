@@ -1,0 +1,196 @@
+﻿@page
+@model StudentManagementApp.Pages.SearchModel
+@{
+    ViewData["Title"] = "Поиск студентов";
+}
+
+<style>
+    .search-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        padding: 40px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .search-card {
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .search-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .modal-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+</style>
+
+<div class="search-header text-center">
+    <h1 class="display-5 fw-bold mb-3">
+        <i class="bi bi-search"></i> Поиск студентов
+    </h1>
+    <p class="lead mb-0">Найдите студента по имени, фамилии или email</p>
+</div>
+
+<div class="row justify-content-center mb-4">
+    <div class="col-lg-8">
+        <div class="card search-card border-0">
+            <div class="card-body p-4">
+                <form method="get">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-light border-0">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text"
+                               name="searchTerm"
+                               class="form-control border-0 bg-light"
+                               placeholder="Введите имя, фамилию или email..."
+                               value="@Model.SearchTerm"
+                               autofocus />
+                        <button type="submit" class="btn btn-primary px-4">
+                            Найти
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.HasSearched)
+{
+    <div class="row">
+        <div class="col-12">
+            <h4 class="mb-4">
+                <i class="bi bi-list-ul"></i>
+                Результаты поиска: <span class="badge bg-primary">@Model.SearchResults.Count</span>
+            </h4>
+
+            @if (Model.SearchResults.Count == 0)
+            {
+                <div class="alert alert-warning text-center border-0" role="alert" style="border-radius: 15px;">
+                    <i class="bi bi-exclamation-triangle" style="font-size: 2rem;"></i>
+                    <h5 class="mt-3">По запросу "<strong>@Model.SearchTerm</strong>" ничего не найдено</h5>
+                    <p class="mb-0">Попробуйте изменить поисковый запрос</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-3">
+                    @foreach (var student in Model.SearchResults)
+                    {
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card search-card border-0 h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <i class="bi bi-person-circle"></i>
+                                        @student.FirstName @student.LastName
+                                    </h5>
+                                    <p class="card-text">
+                                        <small class="text-muted">
+                                            <i class="bi bi-envelope"></i> @student.Email<br />
+                                            <i class="bi bi-calendar"></i> @student.Age лет
+                                        </small>
+                                    </p>
+                                    <div class="d-flex gap-2">
+                                        <a asp-page="/Students/Details" asp-route-id="@student.Id" class="btn btn-sm btn-info flex-fill">
+                                            <i class="bi bi-eye"></i> Детали
+                                        </a>
+                                        @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                                        {
+                                            <button type="button" class="btn btn-sm btn-success flex-fill"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#enrollModal"
+                                                    data-student-id="@student.Id"
+                                                    data-student-name="@student.FirstName @student.LastName">
+                                                <i class="bi bi-plus-circle"></i> На курс
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center text-muted">
+        <i class="bi bi-search" style="font-size: 4rem; opacity: 0.3;"></i>
+        <p class="mt-3">Введите поисковый запрос, чтобы найти студентов</p>
+    </div>
+}
+
+<div class="mt-5 text-center">
+    <a asp-page="/Index" class="btn btn-outline-secondary btn-lg">
+        <i class="bi bi-arrow-left"></i> Вернуться на главную
+    </a>
+</div>
+
+<!-- Модальное окно для записи студента на курс -->
+<div class="modal fade" id="enrollModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-person-plus-fill"></i> Записать студента на курс
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="EnrollStudent">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Студент:</strong></label>
+                        <p id="studentName" class="form-control-plaintext"></p>
+                        <input type="hidden" id="studentId" name="studentId" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="courseSelect" class="form-label">
+                            <i class="bi bi-book-fill"></i> Выберите курс
+                        </label>
+                        <select id="courseSelect" name="courseId" class="form-select form-select-lg" required>
+                            <option value="">-- Выберите курс --</option>
+                            @foreach (var course in Model.AvailableCourses)
+                            {
+                                <option value="@course.Id">
+                                    @course.CourseName (@course.CourseCode) - @course.Semester сем.
+                                </option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle"></i> Отмена
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Записать
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var enrollModal = document.getElementById('enrollModal');
+        enrollModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var studentId = button.getAttribute('data-student-id');
+            var studentName = button.getAttribute('data-student-name');
+
+            document.getElementById('studentId').value = studentId;
+            document.getElementById('studentName').textContent = studentName;
+            document.getElementById('courseSelect').value = '';
+        });
+    </script>
+}

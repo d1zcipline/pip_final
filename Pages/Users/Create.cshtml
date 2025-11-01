@@ -1,0 +1,92 @@
+﻿@page
+@model StudentManagementApp.Pages.Users.CreateModel
+@{
+    ViewData["Title"] = "Добавить пользователя";
+}
+
+<style>
+    .create-header {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .form-card {
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: none;
+    }
+</style>
+
+<div class="create-header">
+    <h1 class="h3 fw-bold mb-2">
+        <i class="bi bi-person-plus-fill"></i> Добавить пользователя
+    </h1>
+    <p class="mb-0">Создание новой учетной записи сотрудника</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card form-card">
+            <div class="card-body p-4">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-x-circle-fill me-2"></i>
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label">
+                            <i class="bi bi-person"></i> Имя пользователя (логин)
+                        </label>
+                        <input asp-for="Username" class="form-control form-control-lg" placeholder="ivanov" required autofocus />
+                        <small class="text-muted">Используется для входа в систему</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">
+                            <i class="bi bi-person-badge"></i> Полное имя
+                        </label>
+                        <input asp-for="FullName" class="form-control form-control-lg" placeholder="Иванов Иван Иванович" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">
+                            <i class="bi bi-lock"></i> Пароль
+                        </label>
+                        <input asp-for="Password" type="password" class="form-control form-control-lg" placeholder="Минимум 6 символов" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Role" class="form-label">
+                            <i class="bi bi-shield"></i> Роль в системе
+                        </label>
+                        <select asp-for="Role" class="form-select form-select-lg" required>
+                            <option value="Teacher">📚 Преподаватель — просмотр и редактирование</option>
+                            <option value="Admin">🛡️ Администратор — полный доступ</option>
+                        </select>
+                        <small class="text-muted">
+                            <strong>Преподаватель:</strong> может просматривать и редактировать<br />
+                            <strong>Администратор:</strong> полный контроль над системой
+                        </small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="bi bi-check-circle"></i> Создать пользователя
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

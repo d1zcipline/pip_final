@@ -1,0 +1,391 @@
+﻿@page
+@model StudentManagementApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Главная страница";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        padding: 60px 40px;
+        color: white;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .hero-illustration {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .feature-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        transition: transform 0.3s ease;
+    }
+
+        .feature-icon-wrapper:hover {
+            transform: scale(1.1);
+        }
+
+    .stat-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 15px;
+        padding: 25px;
+        transition: transform 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .feature-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+</style>
+
+
+<!-- Hero Section with Illustration -->
+<div class="hero-section text-center">
+    <div class="row align-items-center">
+        <div class="col-lg-6 text-lg-start text-center">
+            <h1 class="display-3 fw-bold mb-4">📚 Система управления студентами</h1>
+            <p class="lead fs-4 mb-4">Современное решение для учета и управления данными студентов и учебных курсов</p>
+            <div class="d-flex gap-3 justify-content-lg-start justify-content-center flex-wrap">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a asp-page="/Students/Index" class="btn btn-light btn-lg px-4">
+                        <i class="bi bi-people-fill"></i> Начать работу
+                    </a>
+                }
+                else
+                {
+                    <a asp-page="/Login" class="btn btn-light btn-lg px-4">
+                        <i class="bi bi-box-arrow-in-right"></i> Войти в систему
+                    </a>
+                }
+                <a asp-page="/About" class="btn btn-outline-light btn-lg px-4">
+                    <i class="bi bi-info-circle"></i> Узнать больше
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mt-4 mt-lg-0">
+            <div class="hero-illustration">
+                <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+                    <!-- Background circles -->
+                    <circle cx="250" cy="200" r="150" fill="rgba(255,255,255,0.1)" />
+                    <circle cx="250" cy="200" r="120" fill="rgba(255,255,255,0.15)" />
+
+                    <!-- Laptop/Computer -->
+                    <rect x="150" y="150" width="200" height="140" rx="10" fill="#ffffff" />
+                    <rect x="160" y="160" width="180" height="100" fill="#e3f2fd" />
+
+                    <!-- Screen content - Chart -->
+                    <line x1="180" y1="240" x2="180" y2="180" stroke="#667eea" stroke-width="2" />
+                    <line x1="180" y1="240" x2="320" y2="240" stroke="#667eea" stroke-width="2" />
+                    <polyline points="180,220 210,200 240,210 270,190 300,200 320,180"
+                              fill="none" stroke="#764ba2" stroke-width="3" />
+
+                    <!-- Laptop base -->
+                    <rect x="130" y="290" width="240" height="15" rx="5" fill="#ffffff" />
+
+                    <!-- Books stack -->
+                    <rect x="80" y="270" width="60" height="10" fill="#ffd54f" rx="2" />
+                    <rect x="85" y="260" width="50" height="10" fill="#ff8a65" rx="2" />
+                    <rect x="90" y="250" width="40" height="10" fill="#4fc3f7" rx="2" />
+
+                    <!-- Graduation cap -->
+                    <rect x="370" y="160" width="60" height="8" fill="#ffd54f" rx="2" />
+                    <polygon points="400,160 385,145 415,145" fill="#ffd54f" />
+                    <line x1="415" y1="145" x2="425" y2="130" stroke="#ffd54f" stroke-width="2" />
+                    <circle cx="425" cy="127" r="3" fill="#ffd54f" />
+
+                    <!-- Student icon -->
+                    <circle cx="380" cy="240" r="20" fill="#ffffff" />
+                    <path d="M 360 270 Q 380 255 400 270" fill="#ffffff" />
+
+                    <!-- Floating elements -->
+                    <circle cx="100" cy="100" r="8" fill="rgba(255,255,255,0.3)">
+                        <animate attributeName="cy" values="100;90;100" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="420" cy="280" r="6" fill="rgba(255,255,255,0.3)">
+                        <animate attributeName="cy" values="280;270;280" dur="2.5s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="450" cy="100" r="10" fill="rgba(255,255,255,0.3)">
+                        <animate attributeName="cy" values="100;90;100" dur="3s" repeatCount="indefinite" />
+                    </circle>
+
+                    <!-- Star icons -->
+                    <text x="120" y="130" font-size="20" fill="rgba(255,255,255,0.4)">⭐</text>
+                    <text x="430" y="210" font-size="20" fill="rgba(255,255,255,0.4)">⭐</text>
+                    <text x="90" y="200" font-size="16" fill="rgba(255,255,255,0.4)">✨</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Остальной код остается без изменений -->
+@if (User.Identity.IsAuthenticated)
+{
+    <!-- Statistics Cards - только для авторизованных -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div style="font-size: 3rem; margin-bottom: 10px;">👨‍🎓</div>
+                <h3 class="display-6 text-primary fw-bold mb-2">@Model.TotalStudents</h3>
+                <p class="text-muted mb-0">Всего студентов</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div style="font-size: 3rem; margin-bottom: 10px;">📖</div>
+                <h3 class="display-6 text-success fw-bold mb-2">@Model.TotalCourses</h3>
+                <p class="text-muted mb-0">Учебных курсов</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div style="font-size: 3rem; margin-bottom: 10px;">✅</div>
+                <h3 class="display-6 text-warning fw-bold mb-2">@Model.TotalEnrollments</h3>
+                <p class="text-muted mb-0">Активных записей</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card text-center">
+                <div style="font-size: 3rem; margin-bottom: 10px;">📊</div>
+                <h3 class="display-6 text-info fw-bold mb-2">@Model.AverageAge.ToString("F1")</h3>
+                <p class="text-muted mb-0">Средний возраст</p>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Информационный блок для неавторизованных пользователей -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="alert alert-info text-center border-0" style="border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); padding: 40px;">
+                <div class="mb-4">
+                    <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#e3f2fd" />
+                        <circle cx="50" cy="35" r="15" fill="#2196f3" />
+                        <path d="M 30 70 Q 50 55 70 70" fill="#2196f3" />
+                        <circle cx="35" cy="35" r="3" fill="#fff" />
+                        <circle cx="65" cy="35" r="3" fill="#fff" />
+                    </svg>
+                </div>
+                <h4 class="mb-3">
+                    <i class="bi bi-lock-fill"></i> Войдите в систему для доступа ко всем функциям
+                </h4>
+                <p class="lead mb-4">После авторизации вы получите доступ к управлению студентами, курсами, статистике и многому другому.</p>
+                <a asp-page="/Login" class="btn btn-primary btn-lg px-5">
+                    <i class="bi bi-box-arrow-in-right"></i> Войти в систему
+                </a>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Features Section -->
+<h2 class="text-center mb-5 fw-bold">Основные возможности системы</h2>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0 feature-card">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon-wrapper bg-primary bg-gradient">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" class="bi bi-people-fill" viewBox="0 0 16 16">
+                        <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                        <path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z" />
+                        <path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+                    </svg>
+                </div>
+                <h3 class="h5 mb-3">Управление студентами</h3>
+                <p class="text-muted mb-4">Добавляйте, редактируйте и удаляйте информацию о студентах. Импортируйте данные из CSV файлов.</p>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a asp-page="/Students/Index" class="btn btn-primary">Перейти к студентам →</a>
+                }
+                else
+                {
+                    <button class="btn btn-outline-primary" disabled>Требуется авторизация</button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0 feature-card">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon-wrapper bg-success bg-gradient">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" class="bi bi-book-fill" viewBox="0 0 16 16">
+                        <path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z" />
+                    </svg>
+                </div>
+                <h3 class="h5 mb-3">Учебные курсы</h3>
+                <p class="text-muted mb-4">Просматривайте и управляйте курсами, записывайте студентов на курсы и отслеживайте успеваемость.</p>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a asp-page="/Courses/Index" class="btn btn-success">Перейти к курсам →</a>
+                }
+                else
+                {
+                    <button class="btn btn-outline-success" disabled>Требуется авторизация</button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0 feature-card">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon-wrapper bg-warning bg-gradient">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" class="bi bi-graph-up" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M0 0h1v15h15v1H0V0Zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07Z" />
+                    </svg>
+                </div>
+                <h3 class="h5 mb-3">Статистика и отчёты</h3>
+                <p class="text-muted mb-4">Анализируйте данные, просматривайте статистику по студентам и курсам, экспортируйте отчёты.</p>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a asp-page="/Statistics" class="btn btn-warning">Просмотреть статистику →</a>
+                }
+                else
+                {
+                    <button class="btn btn-outline-warning" disabled>Требуется авторизация</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <!-- Quick Actions Section - только для авторизованных -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <div class="card-body p-4">
+                    <h3 class="h5 mb-4">⚡ Быстрые действия</h3>
+                    <div class="d-grid gap-2">
+                        <a asp-page="/Students/Create" class="btn btn-light btn-lg">
+                            <i class="bi bi-plus-circle"></i> Добавить студента
+                        </a>
+                        <a asp-page="/Courses/Create" class="btn btn-light btn-lg">
+                            <i class="bi bi-book"></i> Создать курс
+                        </a>
+                        <a asp-page="/Search" class="btn btn-light btn-lg">
+                            <i class="bi bi-search"></i> Поиск студента
+                        </a>
+                        <a asp-page="/Import" class="btn btn-light btn-lg">
+                            <i class="bi bi-upload"></i> Импорт данных
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="h5 mb-4">ℹ️ О системе</h3>
+                    <div class="mb-3">
+                        <strong class="text-primary">Версия:</strong> 1.0.0
+                    </div>
+                    <div class="mb-3">
+                        <strong class="text-success">Технологии:</strong>
+                        <div class="mt-2">
+                            <span class="badge bg-primary me-1">ASP.NET Core 8.0</span>
+                            <span class="badge bg-success me-1">ADO.NET</span>
+                            <span class="badge bg-info me-1">SQL Server</span>
+                            <span class="badge bg-warning text-dark">Bootstrap 5</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <strong class="text-warning">Назначение:</strong> Автоматизация процессов учета и управления информацией о студентах образовательного учреждения.
+                    </div>
+                    <a asp-page="/About" class="btn btn-outline-primary">
+                        <i class="bi bi-info-circle"></i> Подробнее о системе
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Преимущества системы для неавторизованных -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-12">
+            <div class="card shadow-sm border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <div class="card-body p-5 text-center">
+                    <h3 class="mb-4">🎯 Почему выбирают нашу систему?</h3>
+                    <div class="row">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="mb-3" style="font-size: 2.5rem;">🚀</div>
+                            <h5>Быстрая работа</h5>
+                            <p class="small">Мгновенный доступ к данным</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="mb-3" style="font-size: 2.5rem;">🔒</div>
+                            <h5>Безопасность</h5>
+                            <p class="small">Защита данных студентов</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="mb-3" style="font-size: 2.5rem;">📊</div>
+                            <h5>Аналитика</h5>
+                            <p class="small">Детальная статистика</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="mb-3" style="font-size: 2.5rem;">💾</div>
+                            <h5>Надежность</h5>
+                            <p class="small">Сохранность всех данных</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Footer Banner -->
+<div class="text-center p-5 rounded" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+    <h3 class="mb-3">🎓 Готовы начать?</h3>
+    <p class="lead mb-4">Эффективное управление студентами и курсами в одной системе</p>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a asp-page="/Students/Index" class="btn btn-light btn-lg px-5">
+            Начать работу
+        </a>
+    }
+    else
+    {
+        <a asp-page="/Login" class="btn btn-light btn-lg px-5">
+            Войти в систему
+        </a>
+    }
+</div>

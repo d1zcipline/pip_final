@@ -1,0 +1,153 @@
+﻿@page
+@model StudentManagementApp.Pages.LoginModel
+@{
+    ViewData["Title"] = "Вход в систему";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StudentManagementApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white !important;
+            transition: transform 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                transform: scale(1.05);
+            }
+
+        .login-card {
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            }
+    </style>
+</head>
+<body>
+    <!-- Навигация сверху -->
+    <nav class="navbar navbar-dark" style="background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(10px);">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-mortarboard-fill me-2"></i>
+                StudentManagement
+            </a>
+            <a href="/" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-house-fill"></i> На главную
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center align-items-center" style="min-height: calc(100vh - 76px);">
+            <div class="col-md-5 col-lg-4">
+                <div class="card login-card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="mb-3">
+                                <i class="bi bi-mortarboard-fill" style="font-size: 4rem; color: #667eea;"></i>
+                            </div>
+                            <h2 class="h3 mb-2 fw-bold">Вход в систему</h2>
+                            <p class="text-muted small">Система управления студентами</p>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                @Model.ErrorMessage
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label asp-for="Username" class="form-label">
+                                    <i class="bi bi-person-fill me-1"></i> Имя пользователя
+                                </label>
+                                <input asp-for="Username"
+                                       class="form-control form-control-lg"
+                                       placeholder="Введите логин"
+                                       required
+                                       autofocus />
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="Password" class="form-label">
+                                    <i class="bi bi-lock-fill me-1"></i> Пароль
+                                </label>
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control form-control-lg"
+                                       placeholder="Введите пароль"
+                                       required />
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                                    Войти в систему
+                                </button>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <div class="text-center">
+                            <div class="alert alert-info mb-0" style="background: #e3f2fd; border: none;">
+                                <small>
+                                    <i class="bi bi-info-circle-fill me-1"></i>
+                                    <strong>Тестовые данные:</strong><br>
+                                    Логин: <code>admin</code><br>
+                                    Пароль: <code>admin123</code>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дополнительная информация -->
+                <div class="text-center mt-4 text-white">
+                    <p class="mb-2">
+                        <small>
+                            <i class="bi bi-shield-check me-1"></i>
+                            Защищенное соединение
+                        </small>
+                    </p>
+                    <p>
+                        <small>
+                            <a href="/" class="text-white text-decoration-none">
+                                <i class="bi bi-arrow-left me-1"></i>
+                                Вернуться на главную страницу
+                            </a>
+                        </small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

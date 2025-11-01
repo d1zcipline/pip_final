@@ -1,0 +1,71 @@
+﻿@page "{id:int}"
+@model StudentManagementApp.Pages.Users.EditModel
+@{
+    ViewData["Title"] = "Редактировать пользователя";
+}
+
+<style>
+    .edit-header {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+</style>
+
+<div class="edit-header">
+    <h1 class="h3 fw-bold mb-2">
+        <i class="bi bi-pencil-fill"></i> Редактировать пользователя
+    </h1>
+    <p class="mb-0">Изменение данных учетной записи</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">@Model.ErrorMessage</div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Логин</label>
+                        <input asp-for="Username" class="form-control form-control-lg" readonly />
+                        <small class="text-muted">Логин нельзя изменить</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">Полное имя</label>
+                        <input asp-for="FullName" class="form-control form-control-lg" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NewPassword" class="form-label">Новый пароль</label>
+                        <input asp-for="NewPassword" type="password" class="form-control form-control-lg" placeholder="Оставьте пустым, чтобы не менять" />
+                        <small class="text-muted">Минимум 6 символов</small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Role" class="form-label">Роль</label>
+                        <select asp-for="Role" class="form-select form-select-lg">
+                            <option value="User">Пользователь</option>
+                            <option value="Teacher">Преподаватель</option>
+                            <option value="Admin">Администратор</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg">
+                            <i class="bi bi-check-circle"></i> Сохранить изменения
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary btn-lg">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

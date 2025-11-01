@@ -1,0 +1,76 @@
+﻿@page "{id:int}"
+@model StudentManagementApp.Pages.Users.DeleteModel
+@{
+    ViewData["Title"] = "Удалить пользователя";
+}
+
+<style>
+    .delete-header {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+</style>
+
+<div class="delete-header">
+    <h1 class="h3 fw-bold mb-2">
+        <i class="bi bi-trash-fill"></i> Удалить пользователя
+    </h1>
+    <p class="mb-0">Это действие нельзя отменить</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        @if (Model.User == null)
+        {
+            <div class="alert alert-danger">Пользователь не найден</div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <h4><i class="bi bi-exclamation-triangle"></i> Внимание!</h4>
+                <p>Вы действительно хотите удалить этого пользователя?</p>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Логин:</dt>
+                        <dd class="col-sm-8">@Model.User.Username</dd>
+
+                        <dt class="col-sm-4">Имя:</dt>
+                        <dd class="col-sm-8">@Model.User.FullName</dd>
+
+                        <dt class="col-sm-4">Роль:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.User.Role == "Admin")
+                            {
+                                <span class="badge bg-danger">Администратор</span>
+                            }
+                            else if (Model.User.Role == "Teacher")
+                            {
+                                <span class="badge bg-warning">Преподаватель</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info">Пользователь</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form method="post">
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="bi bi-trash-fill"></i> Да, удалить
+                    </button>
+                    <a asp-page="Index" class="btn btn-outline-secondary btn-lg">Отмена</a>
+                </div>
+            </form>
+        }
+    </div>
+</div>

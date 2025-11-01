@@ -1,0 +1,154 @@
+﻿@page
+@model StudentManagementApp.Pages.StatisticsModel
+@{
+    ViewData["Title"] = "Статистика";
+}
+
+<style>
+    .stats-header {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        border-radius: 15px;
+        padding: 40px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .stat-box {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+        }
+
+    .stat-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .progress-bar-animated {
+        animation: progress-animation 2s ease-out;
+    }
+
+    @@keyframes progress-animation {
+        from {
+        width: 0;
+        }
+
+    }
+</style>
+
+<div class="stats-header text-center">
+    <h1 class="display-5 fw-bold mb-3">
+        <i class="bi bi-graph-up"></i> Статистика и аналитика
+    </h1>
+    <p class="lead mb-0">Детальная информация о студентах и курсах системы</p>
+</div>
+
+<!-- Основная статистика -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-icon">👨‍🎓</div>
+            <h3 class="display-5 fw-bold text-primary mb-2">@Model.TotalStudents</h3>
+            <p class="text-muted mb-0">Всего студентов</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-icon">📚</div>
+            <h3 class="display-5 fw-bold text-success mb-2">@Model.TotalCourses</h3>
+            <p class="text-muted mb-0">Всего курсов</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-icon">✅</div>
+            <h3 class="display-5 fw-bold text-warning mb-2">@Model.TotalEnrollments</h3>
+            <p class="text-muted mb-0">Записей на курсы</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-icon">📊</div>
+            <h3 class="display-5 fw-bold text-info mb-2">@Model.AverageAge.ToString("F1")</h3>
+            <p class="text-muted mb-0">Средний возраст</p>
+        </div>
+    </div>
+</div>
+
+<!-- Дополнительная аналитика -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-people-fill"></i> Возрастные группы</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>18-20 лет</span>
+                        <span class="text-muted">@Model.YoungStudents студентов</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-primary progress-bar-animated"
+                             style="width: @(Model.TotalStudents > 0 ? (Model.YoungStudents * 100.0 / Model.TotalStudents) : 0)%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>21-23 лет</span>
+                        <span class="text-muted">@Model.MiddleAgeStudents студентов</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success progress-bar-animated"
+                             style="width: @(Model.TotalStudents > 0 ? (Model.MiddleAgeStudents * 100.0 / Model.TotalStudents) : 0)%">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>24+ лет</span>
+                        <span class="text-muted">@Model.OlderStudents студентов</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning progress-bar-animated"
+                             style="width: @(Model.TotalStudents > 0 ? (Model.OlderStudents * 100.0 / Model.TotalStudents) : 0)%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-book-fill"></i> Популярные курсы</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    @foreach (var course in Model.PopularCourses.Take(5))
+                    {
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0">
+                            <span>@course.CourseName</span>
+                            <span class="badge bg-success rounded-pill">@course.EnrollmentCount студентов</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

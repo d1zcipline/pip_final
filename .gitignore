@@ -1,0 +1,20 @@
+# Build results
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Environment files
+.env
+appsettings.Development.json
+
+# Docker
+*.log
+
+# macOS
+.DS_Store

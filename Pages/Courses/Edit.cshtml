@@ -1,0 +1,107 @@
+﻿@page "{id:int}"
+@model StudentManagementApp.Pages.Courses.EditModel
+@{
+    ViewData["Title"] = "Редактировать курс";
+}
+
+<style>
+    .edit-header {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+</style>
+
+<div class="edit-header">
+    <h1 class="h3 fw-bold mb-2">
+        <i class="bi bi-pencil-fill"></i> Редактировать курс
+    </h1>
+    <p class="mb-0">Измените данные курса</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                @if (Model.Course == null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Курс не найден
+                    </div>
+                }
+                else
+                {
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">@Model.ErrorMessage</div>
+                    }
+
+                    <form method="post" asp-route-id="@Model.Course.Id">
+                        <div class="mb-3">
+                            <label asp-for="Course.CourseName" class="form-label">
+                                <i class="bi bi-book"></i> Название курса
+                            </label>
+                            <input asp-for="Course.CourseName" class="form-control form-control-lg" required />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Course.CourseCode" class="form-label">
+                                        <i class="bi bi-tag-fill"></i> Код курса
+                                    </label>
+                                    <input asp-for="Course.CourseCode" class="form-control form-control-lg" required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Course.Semester" class="form-label">
+                                        <i class="bi bi-calendar-check"></i> Семестр
+                                    </label>
+                                    <select asp-for="Course.Semester" class="form-select form-select-lg" required>
+                                        <option value="1">1 семестр</option>
+                                        <option value="2">2 семестр</option>
+                                        <option value="3">3 семестр</option>
+                                        <option value="4">4 семестр</option>
+                                        <option value="5">5 семестр</option>
+                                        <option value="6">6 семестр</option>
+                                        <option value="7">7 семестр</option>
+                                        <option value="8">8 семестр</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Course.Credits" class="form-label">
+                                <i class="bi bi-star-fill"></i> Количество кредитов
+                            </label>
+                            <input asp-for="Course.Credits" type="number" class="form-control form-control-lg" min="1" max="10" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Course.Description" class="form-label">
+                                <i class="bi bi-file-text"></i> Описание курса
+                            </label>
+                            <textarea asp-for="Course.Description" class="form-control" rows="4"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="bi bi-check-circle"></i> Сохранить изменения
+                            </button>
+                            <a asp-page="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Отмена
+                            </a>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

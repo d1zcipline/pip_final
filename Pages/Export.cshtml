@@ -1,0 +1,57 @@
+﻿@page
+@model StudentManagementApp.Pages.ExportModel
+@{
+    ViewData["Title"] = "Экспорт данных";
+}
+
+<h1>Экспорт данных студентов</h1>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h3>Выберите формат экспорта</h3>
+        <p>Вы можете экспортировать полный список студентов в различных форматах для дальнейшей обработки.</p>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-file-earmark-excel" style="font-size: 3rem; color: #28a745;"></i>
+                        <h5 class="card-title mt-3">Экспорт в CSV</h5>
+                        <p class="card-text">Экспортировать данные в формате CSV для работы в Excel</p>
+                        <a asp-page-handler="ExportCsv" class="btn btn-success">Скачать CSV</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-file-earmark-text" style="font-size: 3rem; color: #007bff;"></i>
+                        <h5 class="card-title mt-3">Экспорт в TXT</h5>
+                        <p class="card-text">Экспортировать данные в текстовый файл</p>
+                        <a asp-page-handler="ExportTxt" class="btn btn-primary">Скачать TXT</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-file-earmark-code" style="font-size: 3rem; color: #ffc107;"></i>
+                        <h5 class="card-title mt-3">Экспорт в JSON</h5>
+                        <p class="card-text">Экспортировать данные в формате JSON</p>
+                        <a asp-page-handler="ExportJson" class="btn btn-warning">Скачать JSON</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h3>Статистика экспорта</h3>
+        <p>Последний экспорт: <strong>@Model.LastExportDate</strong></p>
+        <p>Количество студентов для экспорта: <strong>@Model.TotalStudents</strong></p>
+    </div>
+</div>

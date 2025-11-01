@@ -1,0 +1,71 @@
+﻿@page "{id:int}"
+@model StudentManagementApp.Pages.Students.DeleteModel
+@{
+    ViewData["Title"] = "Удалить студента";
+}
+
+<style>
+    .delete-header {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+</style>
+
+<div class="delete-header">
+    <h1 class="h3 fw-bold mb-2">
+        <i class="bi bi-trash-fill"></i> Удалить студента
+    </h1>
+    <p class="mb-0">Это действие нельзя отменить</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        @if (Model.Student == null)
+        {
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Студент не найден
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning" role="alert">
+                <h4><i class="bi bi-exclamation-triangle"></i> Внимание!</h4>
+                <p>Вы действительно хотите удалить этого студента? Это действие нельзя отменить.</p>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Имя:</dt>
+                        <dd class="col-sm-9"><strong>@Model.Student.FirstName</strong></dd>
+
+                        <dt class="col-sm-3">Фамилия:</dt>
+                        <dd class="col-sm-9"><strong>@Model.Student.LastName</strong></dd>
+
+                        <dt class="col-sm-3">Email:</dt>
+                        <dd class="col-sm-9">@Model.Student.Email</dd>
+
+                        <dt class="col-sm-3">Возраст:</dt>
+                        <dd class="col-sm-9">@Model.Student.Age лет</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form method="post" asp-route-id="@Model.Student.Id">
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="bi bi-trash-fill"></i> Да, удалить
+                    </button>
+                    <a asp-page="Index" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-x-circle"></i> Отмена
+                    </a>
+                </div>
+            </form>
+        }
+    </div>
+</div>
